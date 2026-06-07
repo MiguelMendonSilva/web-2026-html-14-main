@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax - Envio de Dados GET</title>
+    <script>
+        window.onload = inicio;
+
+        function inicio() {
+            let botao = document.getElementById('botao');
+            botao.addEventListener('click', envia);
+        }
+
+        function envia() {
+            // 1. Captura o elemento do input e o valor digitado pelo usuário
+            let campoNumero = document.getElementById('numero');
+            let valorNumero = campoNumero.value;
+            
+            let saida = document.getElementById('resultado');
+
+            
+            const xhttp = new XMLHttpRequest(); // objeto responsável pelo envio e recebimento.
+
+            // função chamada quando carregar os dados (resposta)
+            xhttp.onload = function () {
+                saida.innerHTML = this.responseText;
+            }
+
+            xhttp.open("GET", `http://localhost/pagina_n.php?numero=${valorNumero}`);
+            xhttp.send();
+        }
+    </script>
+</head>
+
+<body>
+    <label for="numero">Digite um número:</label>
+    <input type="number" id="numero" placeholder="Ex: 5">
+    <br><br>
+
+    <button id="botao">Enviar</button>
+    <p id="resultado"></p>
+</body>
+
+</html>

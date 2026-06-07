@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax - Envio de Dados POST</title>
+    <script>
+        window.onload = inicio;
+
+        function inicio() {
+            let botao = document.getElementById('botao');
+            botao.addEventListener('click', envia);
+        }
+
+        function envia() {
+            // 1. Captura o elemento do input e o valor que o usuário digitou
+            let campoNumero = document.getElementById('numero');
+            let valorNumero = campoNumero.value;
+
+            let saida = document.getElementById('resultado');
+
+            const xhttp = new XMLHttpRequest(); 
+
+            xhttp.onload = function () {
+                saida.innerHTML = this.responseText;
+            }
+
+            xhttp.open("POST", "http://localhost/pagina_np.php");
+            
+            xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+            xhttp.send(`numero=${valorNumero}`);
+        }
+    </script>
+</head>
+
+<body>
+    <label for="numero">Digite um número:</label>
+    <input type="number" id="numero" placeholder="Ex: 10">
+    <br><br>
+
+    <button id="botao">Enviar via POST</button>
+    <p id="resultado"></p>
+</body>
+
+</html>
